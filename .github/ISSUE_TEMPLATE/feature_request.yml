@@ -1,0 +1,16 @@
+name: Feature or passage idea
+description: Suggest a new feature, level or passage topic
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What would you like to see, and why would it make the game better?
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Extra details
+      description: Examples, sketches or passage text you'd like to contribute.

@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cedar-keys"
+dynamic = ["version"]
+description = "A Lebanese-themed typing speed game: climb from Beirut to the Cedars, one word at a time."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Hussein El Saadi" }]
+keywords = ["typing", "typing-test", "typing-game", "wpm", "lebanon", "lebanese", "keyboard", "game"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Web Environment",
+    "Intended Audience :: Education",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Education",
+    "Topic :: Games/Entertainment",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/husseinelsaadii/cedar-keys-typing-game"
+Issues = "https://github.com/husseinelsaadii/cedar-keys-typing-game/issues"
+Changelog = "https://github.com/husseinelsaadii/cedar-keys-typing-game/blob/main/CHANGELOG.md"
+
+[project.scripts]
+cedar-keys = "cedar_keys.cli:main"
+
+[tool.setuptools]
+packages = ["cedar_keys"]
+
+[tool.setuptools.dynamic]
+version = { attr = "cedar_keys.__version__" }
+
+[tool.setuptools.package-data]
+cedar_keys = ["data/*.txt", "static/*", "static/fonts/*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N"]
+ignore = ["UP006", "UP007", "UP035", "UP045"]

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cedar Keys: a Lebanese-themed typing speed game. Climb from Beirut to the Cedars, one word at a time.">
+  <meta name="color-scheme" content="light dark">
+  <title>Cedar Keys</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/static/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/reem-kufi-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="flag-band" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Cedar Keys home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 2.5 21.5 9h-3l5.5 6.5h-3.5L28 24H4l7.5-8.5H8L13.5 9h-3z"/>
+        <rect x="14.5" y="24" width="3" height="5" rx="0.5"/>
+      </svg>
+      <span class="brand-name">Cedar Keys</span>
+      <span class="brand-arabic" lang="ar" dir="rtl">أرز</span>
+    </a>
+
+    <button type="button" class="ghost" id="history-open">History</button>
+  </header>
+
+  <main class="stage">
+    <section class="level-picker" aria-labelledby="level-heading">
+      <h2 class="visually-hidden" id="level-heading">Choose a level</h2>
+      <div class="levels" role="group" aria-label="Level" id="levels">
+        <button type="button" class="level" data-level="beginner">Beginner</button>
+        <button type="button" class="level" data-level="easy">Easy</button>
+        <button type="button" class="level" data-level="medium">Medium</button>
+        <button type="button" class="level" data-level="hard">Hard</button>
+        <button type="button" class="level" data-level="expert">Expert</button>
+      </div>
+      <p class="level-info" id="level-info"></p>
+    </section>
+
+    <section class="climb" aria-label="Progress from Beirut to the Cedars">
+      <svg class="climb-svg" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <clipPath id="climb-clip">
+            <rect id="climb-clip-rect" x="0" y="0" width="40" height="150"/>
+          </clipPath>
+        </defs>
+        <rect class="climb-sea" x="0" y="128" width="1000" height="22"/>
+        <path class="climb-mountain" d="M40 128 L120 122 C170 118 190 100 230 104 S300 92 340 84 S420 96 460 80 S540 58 580 62 S660 44 700 48 S790 30 830 34 S910 18 960 20 L960 150 L40 150 Z"/>
+        <path class="climb-route" id="climb-route" d="M40 128 L120 122 C170 118 190 100 230 104 S300 92 340 84 S420 96 460 80 S540 58 580 62 S660 44 700 48 S790 30 830 34 S910 18 960 20"/>
+        <path class="climb-progress" clip-path="url(#climb-clip)" d="M40 128 L120 122 C170 118 190 100 230 104 S300 92 340 84 S420 96 460 80 S540 58 580 62 S660 44 700 48 S790 30 830 34 S910 18 960 20"/>
+      </svg>
+      <svg class="climb-peak" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 2.5 21.5 9h-3l5.5 6.5h-3.5L28 24H4l7.5-8.5H8L13.5 9h-3z"/>
+        <rect x="14.5" y="24" width="3" height="5" rx="0.5"/>
+      </svg>
+      <div class="climb-marker" id="climb-marker" aria-hidden="true">
+        <span class="climb-altitude" id="climb-altitude">0 m</span>
+      </div>
+      <div class="climb-labels" aria-hidden="true">
+        <span>Beirut, sea level</span>
+        <span>The Cedars, 2,000 m</span>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Live statistics">
+      <div class="stat">
+        <span class="stat-value" id="stat-wpm">0</span>
+        <span class="stat-label">words per minute</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="stat-accuracy">100%</span>
+        <span class="stat-label">accuracy</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="stat-time">0.0s</span>
+        <span class="stat-label">time</span>
+      </div>
+    </section>
+
+    <section class="board" id="board">
+      <p class="status" id="status" role="status" aria-live="polite">Loading a passage...</p>
+      <div class="passage-wrap">
+        <div class="passage" id="passage" aria-label="Passage to type"></div>
+        <div class="countdown" id="countdown" aria-hidden="true"></div>
+      </div>
+      <label class="visually-hidden" for="typing-input">Type the passage here</label>
+      <input class="typing-input" id="typing-input" type="text" disabled
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             placeholder="Get ready...">
+      <p class="hint">Press <kbd>Esc</kbd> for a new passage. Fix each mistake before moving on.</p>
+    </section>
+
+    <section class="result" id="result" hidden aria-live="polite" aria-labelledby="result-rank">
+      <p class="result-badge" id="result-badge" hidden></p>
+      <h2 class="result-rank" id="result-rank"></h2>
+      <p class="result-phrase" id="result-phrase"></p>
+      <p class="result-speed"><span id="result-wpm">0</span> <span class="result-unit">words per minute</span></p>
+      <dl class="result-details">
+        <div><dt>Accuracy</dt><dd id="result-accuracy"></dd></div>
+        <div><dt>Time</dt><dd id="result-time"></dd></div>
+        <div><dt>Mistakes</dt><dd id="result-mistakes"></dd></div>
+        <div><dt>Best at this level</dt><dd id="result-best"></dd></div>
+      </dl>
+      <p class="result-note" id="result-note" hidden></p>
+      <div class="result-actions">
+        <button type="button" class="primary" id="race-again">Race again</button>
+        <button type="button" class="ghost" id="result-history">View history</button>
+      </div>
+      <p class="hint">Press <kbd>Enter</kbd> to race again.</p>
+    </section>
+
+    <p class="error" id="error" role="alert" hidden></p>
+  </main>
+
+  <dialog class="history" id="history" aria-labelledby="history-title">
+    <div class="history-head">
+      <h2 id="history-title">Your history</h2>
+      <button type="button" class="ghost" id="history-close" aria-label="Close history">Close</button>
+    </div>
+    <dl class="history-stats" id="history-stats">
+      <div><dt>Races</dt><dd id="hs-races">0</dd></div>
+      <div><dt>Best</dt><dd id="hs-best">0</dd></div>
+      <div><dt>Average speed</dt><dd id="hs-average">0</dd></div>
+      <div><dt>Average accuracy</dt><dd id="hs-accuracy">0%</dd></div>
+    </dl>
+    <p class="history-empty" id="history-empty" hidden>No races yet. Finish one and it shows up here.</p>
+    <div class="history-table-wrap">
+      <table class="history-table" id="history-table" hidden>
+        <thead>
+          <tr><th scope="col">Date</th><th scope="col">Level</th><th scope="col">WPM</th><th scope="col">Accuracy</th><th scope="col">Time</th></tr>
+        </thead>
+        <tbody id="history-rows"></tbody>
+      </table>
+    </div>
+    <div class="history-foot">
+      <span class="history-where">Saved only on this computer.</span>
+      <button type="button" class="danger" id="history-clear">Clear history</button>
+    </div>
+  </dialog>
+
+  <footer class="footer">
+    <span>Cedar Keys, made with love in Lebanon.</span>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

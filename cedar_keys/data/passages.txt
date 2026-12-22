@@ -1,0 +1,120 @@
+# Cedar Keys passages: one passage per line.
+#
+# Blank lines and lines starting with "#" are ignored.
+# Passage ids are line positions among passages, so add new ones at the END.
+# Use plain keyboard characters only (no curly quotes or accented letters).
+#
+# A passage's level is set automatically by its number of words:
+#   Beginner  1 to 12 words     Easy  13 to 25 words     Medium  26 to 45 words
+#   Hard     46 to 75 words     Expert  76+ words (with numbers and punctuation)
+# The headings below are only there to keep the file tidy.
+
+# ---------------------------------------------------------------- Beginner
+The cedar tree on the Lebanese flag stands for strength and peace.
+My grandmother adds fresh mint and plenty of lemon to her tabbouleh.
+The boat drifted slowly through the quiet caves of Jeita Grotto.
+Strong Lebanese coffee is boiled with cardamom and served in tiny cups.
+The whole village joined hands and danced the dabke until midnight.
+Yalla, let us go to the beach before it gets too hot.
+The cedar is the symbol of Lebanon.
+We ate hummus and warm bread for lunch.
+Beirut is a busy city by the sea.
+My uncle grows olives in the south.
+The snow on the mountain is very white.
+She drinks her coffee on the balcony every morning.
+The souk was full of colours and sounds.
+Kids play football in the narrow village street.
+Fresh figs taste sweet at the end of summer.
+The sea in Batroun is clear and calm.
+Grandma makes the best tabbouleh in the family.
+We took the old road up to the mountains.
+The baker gave us a hot manoushe for free.
+The lights of Jounieh shine across the bay at night.
+
+# ---------------------------------------------------------------- Easy
+A hot manoushe with zaatar and olive oil is the best way to start the day.
+We walked along the Corniche in Beirut and watched the sun sink into the sea.
+The old souk in Byblos smells of spices, soap and roasted coffee beans.
+In Lebanon you can ski in the morning and swim in the sea after lunch.
+Pigeon Rocks rise out of the blue water off the coast of Raouche.
+Every visitor is greeted with a warm smile and the words ahla w sahla.
+Fresh bread came out of the oven just as the bakery opened its doors.
+The snow on Mount Lebanon shines white above the green hills in spring.
+A plate of warm knefeh tastes even better when you share it with friends.
+The fishermen of Tyre were back in the harbour before the sun came up.
+The radio played old songs while the family drank coffee on the balcony.
+A cold glass of jallab with pine nuts on top is perfect on a hot July afternoon.
+The fishermen in Byblos fix their nets on the harbour wall while the sun rises over the old town.
+Every Sunday my father buys fresh fruit and vegetables from the farmers market near our house.
+In winter the mountain roads are covered in snow, so families drive up to play and build snowmen.
+A good fattoush needs crispy bread, fresh herbs, tomatoes, cucumber and a little sumac on top.
+The children waited at the window for their cousins to arrive from the village for the holidays.
+Our teacher told us that the Phoenicians sailed all over the Mediterranean thousands of years ago.
+After dinner, everyone sat outside under the grapevine and talked until it was very late.
+The bus to Tripoli leaves early in the morning, so we packed our bags the night before.
+
+# ---------------------------------------------------------------- Medium
+The temples of Baalbek are some of the largest Roman ruins in the world. Their giant stone columns still stand tall in the Beqaa Valley after almost two thousand years.
+Byblos is one of the oldest cities on earth. People have lived beside its small harbour for thousands of years, and the Phoenicians who sailed from there shared their alphabet with the world.
+A true Lebanese breakfast is never small. There is labneh with olive oil, fresh vegetables, warm bread, olives and cheese, and somehow there is always room for one more piece of manoushe.
+On Sunday the whole family gathers at the grandparents' house in the mountains. Lunch starts at two and somehow finishes at six, with fruit, sweets and coffee at the end.
+The Cedars of God grow high in the mountains above the Qadisha Valley. Some of these trees are more than a thousand years old, and they have watched the valley through rain and snow.
+Many Lebanese people speak three languages in a single sentence. A friend might say hi, kifak, ca va, and expect you to answer in whichever language comes first.
+Jeita Grotto is a hidden world of limestone. In the upper cave you walk past huge white columns, and in the lower cave you glide across a silent underground river by boat.
+The Sea Castle of Sidon sits on a small island connected to the shore by a stone bridge. Crusaders built it centuries ago, and today children run along its walls while waves crash below.
+Tripoli is famous for its old souks, its citadel and its sweets. Locals say that no visit is complete without a plate of halawet el jibn and a glass of cold lemonade.
+Hummus, moutabal, fattoush and kibbeh arrive at the table one plate after another. A Lebanese mezze is not just a meal, it is an afternoon of conversation and laughter.
+The cable car from Jounieh climbs over the rooftops to Harissa. From the top you can see the whole bay, with boats resting on the water and the city stretching along the coast.
+In the Beqaa Valley the summer sun is hot and the soil is rich. Fields of wheat, potatoes and grapes cover the plain between the two mountain ranges.
+The Phoenicians were master sailors and traders. From Tyre and Sidon they carried glass, cedar wood and a famous purple dye made from sea snails across the Mediterranean.
+On Independence Day in November, red and white flags hang from every balcony. Families wave at the parade and children paint small green cedars on their cheeks.
+The small town of Batroun is loved for its old stone streets, its Phoenician sea wall and its fresh lemonade. In summer the beaches fill with people until late at night.
+Gibran Khalil Gibran was born in the mountain town of Bsharri. His book The Prophet has been translated into dozens of languages and is still read by millions of people.
+The village of Douma is known for its red tiled roofs and old stone houses. On summer evenings the main square fills with families eating ice cream and chatting under the trees.
+Lebanese cooks waste nothing. Old bread becomes crunchy fattoush, leftover rice is stuffed into vegetables, and ripe fruit is boiled into sweet jam for the winter months.
+The Horsh Ehden nature reserve protects a rare mountain forest in the north. Hikers can follow quiet trails past cedars, juniper and wild orchids, and the views reach all the way to the sea.
+A Lebanese coffee cup holds more than coffee. After the last sip, some people turn the cup upside down and laugh as a friend pretends to read their future in the patterns left behind.
+
+# ---------------------------------------------------------------- Hard
+Saturday morning in Beirut begins slowly. The smell of fresh bread drifts from the corner bakery, a vendor pushes a cart full of kaak through the street, and neighbours call to each other from their balconies. By noon the cafes on Hamra Street are full of students, friends and old men playing backgammon. Everyone seems to know someone, and nobody is ever really in a hurry.
+The drive from the coast to the Cedars is a journey through every season. You leave the warm sea and the busy highway behind, then climb past olive groves, red roofed villages and deep green valleys. The road twists higher and higher until the air turns cool and clean. At the top, the ancient cedar trees stand quietly in the snow, as they have for hundreds of years.
+Making kibbeh is a family event in many Lebanese homes. One person grinds the meat with fine bulgur and onion, another prepares the filling of pine nuts and spices, and the most patient cook shapes each piece by hand. The kitchen fills with talk, laughter and advice from every aunt in the room. When the trays finally come out of the oven, the whole family gathers around the table.
+The Qadisha Valley is one of the most peaceful places in Lebanon. Its steep cliffs are covered in green trees, and small chapels and monasteries are carved directly into the rock. For centuries people came here looking for quiet and safety. Today hikers follow the old paths along the river, listening to the water and the birds as they walk deeper into the valley.
+Lebanese hospitality is famous for a reason. If you visit a home, coffee appears within minutes, followed by fruit, nuts and sweets. Saying no is not really an option, and your plate will be filled again the moment it looks empty. Guests are treated like family, and you will almost always leave with a bag of something homemade in your hands.
+In the mountain villages, autumn is the season of preparing for winter. Families dry figs in the sun, press olives into golden oil and cook tomatoes into thick paste. Grandmothers make zaatar by mixing wild thyme with sumac and toasted sesame. The rooftops are covered in trays of drying food, and the whole village smells of herbs and wood smoke.
+The ancient port of Tyre is full of history. Long rows of Roman columns line the road beside the sea, and the remains of a huge hippodrome show where chariot races once thrilled the crowds. Fishermen still bring their small boats into the old harbour every morning. In the evening, families walk along the beach while the sky turns orange over the Mediterranean.
+A wedding in Lebanon is a celebration nobody forgets. The zaffe begins with loud drums, horns and dancers leading the couple into the hall. Guests clap and cheer, and soon everyone is on their feet for the dabke, arms linked in a long line. The music, the food and the dancing continue late into the night, long after the cake has been cut.
+The Chouf Mountains are home to a large nature reserve filled with cedar, oak and pine trees. Walking through the forest, you might spot birds of prey circling above or hear a fox moving through the bushes. Nearby, the palace of Beiteddine shows off beautiful courtyards, fountains and colourful mosaics. It is the perfect place to spend a quiet day surrounded by nature and history.
+Learning to type quickly is a lot like learning the dabke. At first your steps feel slow, and you keep looking down to check where your feet should go. With practice, the rhythm begins to feel natural, and your movements become smooth and confident. One day you realise you are no longer thinking about each step at all. You are simply dancing, and the words seem to flow on their own.
+The ruins of Anjar are unlike anything else in Lebanon. Built in the eighth century, the city was laid out in a neat grid with two main streets crossing at its centre. Visitors can still walk through its arches, shops and palace walls. Standing among the stones, with the mountains rising behind them, it is easy to imagine the busy market that once filled these streets.
+Every summer, music festivals bring the ancient sites of Lebanon back to life. Singers and orchestras perform beneath the columns of Baalbek, inside the courtyards of Beiteddine and beside the harbour of Byblos. The audience sits under the stars as the old stones glow with coloured lights. For a few hours, history and music meet in the warm night air.
+The National Museum of Beirut tells the story of Lebanon from the earliest times. Visitors walk past Phoenician statues, Roman mosaics and carved stone coffins, including the famous sarcophagus of King Ahiram. Its lid carries one of the oldest known examples of the Phoenician alphabet. Standing in front of it, you realise how far the letters on your keyboard have travelled.
+Tannourine is home to one of the largest cedar forests left in Lebanon. The trees grow on steep slopes above a deep valley, and in winter their dark branches hold thick layers of snow. Local volunteers plant young cedars every year to help the forest grow again. They know that the seedlings they plant today may still be standing in a thousand years.
+Street food in Beirut is fast, cheap and full of flavour. A falafel sandwich comes wrapped in thin bread with tahini, pickles and fresh vegetables. Shawarma stands turn slowly in shop windows, and the smell of grilled meat fills the street. Late at night, students and taxi drivers crowd around the same small counters, all hungry for the same simple pleasure.
+The coastal highway north of Beirut is always busy. Cars, buses and motorbikes squeeze together, and every driver seems to have an opinion about the best lane. A horn is not always a sign of anger here, it is a kind of language. One short beep can mean hello, thank you, watch out or simply I am here. Patience is the most important part of every journey.
+Olive harvest season brings families together in the villages of the south and the north. Everyone climbs ladders, shakes the branches and gathers the fruit from sheets spread under the trees. The olives travel to the press, where they are crushed into fresh green oil with a sharp, peppery taste. Many families keep enough oil to last until the next harvest.
+Rashaya is a quiet mountain town with narrow stone streets and red roofed houses. Its old souk is full of small workshops where artisans make silver jewellery and copper pots by hand. Above the town, the snowy shoulders of Mount Hermon rise into the sky. Visitors come for the calm air, the friendly people and the slow pace of life.
+Lebanese sweets are made for sharing. Trays of baklava glisten with syrup and pistachios, maamoul cookies are filled with dates or walnuts, and mouhalabieh is a soft milk pudding flavoured with orange blossom water. During holidays, families spend whole days baking together. The kitchen becomes the busiest room in the house, and the sweet smell drifts out into the street.
+In the old days, many villages had a single public fountain. Women came with clay jars to collect water, and the fountain became a place to share news and stories. Today most homes have running water, but the old fountains still stand in village squares. Children splash in them during the summer, and elders sit nearby remembering the days when life moved more slowly.
+
+# ---------------------------------------------------------------- Expert
+Lebanon is a small country: about 10,452 square kilometres, with a coastline of roughly 225 kilometres. Yet within a two-hour drive you can move from sandy beaches to snowy peaks. The highest point, Qurnat as Sawda, rises to 3,088 metres above sea level. Between the coast and the summit lie terraced hills, pine forests, orchards and villages built of honey-coloured stone. Few places on Earth pack so many landscapes into so little space; it is one reason visitors say Lebanon feels much bigger than it looks on a map.
+Tabbouleh for four people: wash 2 large bunches of flat-leaf parsley and chop them finely. Add 1 small bunch of mint, 3 ripe tomatoes cut into small cubes, and 2 spring onions. Soak 3 tablespoons of fine bulgur in lemon juice for 10 minutes, then mix everything together. Season with salt, a pinch of allspice, the juice of 2 lemons and 4 tablespoons of olive oil. Serve it right away with crisp lettuce leaves. Remember: in Lebanon, tabbouleh is a parsley salad, not a bulgur salad!
+Lebanon became independent on 22 November 1943. Each year, on that date, the country celebrates with parades, music and flags. The flag itself was adopted the same year: two horizontal red stripes, with a wider white stripe between them and a green cedar in the centre. The red is often said to stand for sacrifice, the white for peace, and the cedar for strength, holiness and eternity. On Independence Day, schoolchildren sing the national anthem, and cafes hang tiny flags above their doors.
+The Temple of Jupiter at Baalbek was one of the largest temples ever built by the Romans. Only 6 of its original 54 columns are still standing, but each one is about 20 metres tall. Nearby, the Temple of Bacchus is remarkably well preserved; its carved ceilings, doorways and walls still show vines, lions and gods. In 1984, Baalbek was added to the UNESCO World Heritage list. Today, visitors from around the world stand at the base of the columns, tilt their heads back and simply stare.
+Jeita Grotto is really 2 caves, one above the other. The lower cave was explored in 1836 and holds an underground river, which visitors cross in small electric boats. The upper cave, discovered in 1958, is a dry gallery filled with stalactites, stalagmites and stone curtains. Together, the caves stretch for roughly 9 kilometres, though only part is open to the public. Inside, the air stays cool all year long (around 16 to 22 degrees), so it's the perfect escape on a hot August afternoon.
+Khalil Gibran was born in Bsharri in 1883 and moved to the United States as a child. He became a poet, a writer and a painter, and in 1923 he published The Prophet, a book of 26 poetic essays about love, work, friendship and freedom. It has since been translated into more than 100 languages. Gibran died in 1931, and his body was brought home to Bsharri. Today, his museum sits in an old monastery carved into the mountainside, overlooking the Qadisha Valley he loved.
+Hummus, the classic way: soak 250 grams of dried chickpeas overnight, then boil them for 1 to 2 hours until they are very soft. Blend them while still warm with 4 tablespoons of tahini, the juice of 1 or 2 lemons, a crushed clove of garlic and a little salt. Add ice-cold water, one spoon at a time, until the hummus is smooth and creamy. Spread it on a plate, make a well in the middle, and finish with olive oil, paprika and a few whole chickpeas. Sahtein!
+The ancient city of Tyre was founded thousands of years ago, partly on an island just off the coast. In 332 BC, Alexander the Great besieged it for about 7 months; to reach the walls, his army built a causeway across the sea. Over the centuries, sand piled up along that causeway, and the island slowly became joined to the mainland. Today, the Roman ruins of Tyre (including a hippodrome about 480 metres long) are a UNESCO World Heritage site, listed in 1984.
+A typical Lebanese mezze can include 20, 30 or even 40 small dishes. There may be hummus, moutabal, tabbouleh, fattoush, labneh, warak enab (stuffed vine leaves), kibbeh, falafel, sambousek and grilled halloumi. Raw vegetables, olives, pickles and baskets of thin bread fill every empty space. The golden rule? Nobody eats alone, and nobody leaves hungry. A long mezze lunch can last 3 or 4 hours, followed by fruit, sweets and a final round of strong coffee.
+The Phoenician alphabet had just 22 letters, all of them consonants. It was simple, practical and easy to learn, which made it perfect for traders who needed to keep records and send messages across the sea. The Greeks borrowed it around the 8th century BC and added vowels; the Romans later adapted the Greek letters into the Latin alphabet. In other words, the very letters you are typing right now (A, B, C and the rest) have roots on the Lebanese coast.
+The Beirut Marathon takes place every autumn, usually in November, and has been running since 2003. Thousands of people join in: serious athletes chasing a personal best, families walking the 5 or 10 kilometre fun runs, and friends dressed in silly costumes. The route passes the Corniche, the downtown streets and the seafront. Spectators line the pavements with water, music and loud cheers of "yalla, yalla!" For one day, the famous traffic jams of the city are replaced by a river of runners.
+Baked kibbeh (kibbeh bil saniyeh) is perfect for a family lunch. Mix 500 grams of lean minced meat with 2 cups of fine bulgur, 1 grated onion, salt and spices, then press half of it into an oiled tray. Cover it with a filling of fried onions, more minced meat and a handful of toasted pine nuts. Spread the rest of the mixture on top, cut it into diamonds with a knife, and pour a little olive oil over it. Bake at 180 degrees for about 40 minutes, until golden.
+The Lebanon cedar, Cedrus libani, can grow up to 40 metres tall and live for well over 1,000 years. In ancient times, its strong, fragrant wood was prized for ships, temples and palaces; the Phoenicians traded it across the Mediterranean, and Egyptian pharaohs used it in their tombs. Centuries of cutting left only small patches of forest. Today, reforestation projects plant thousands of new seedlings each year, hoping that future generations will walk through cedar forests that are bigger, not smaller.
+Weather in Lebanon follows a clear pattern. Summers (June to September) are hot and dry along the coast, with temperatures often above 30 degrees and very high humidity. Winters (December to March) bring rain to the coast and heavy snow to the mountains above about 1,500 metres. Spring and autumn are short but beautiful: wildflowers cover the hills in April, and in October the first rains wash the dust from the trees. Locals will tell you, with a smile, that every season is the best one.
+Here is a quick Lebanese phrasebook for visitors. "Marhaba" means hello, and "kifak?" (or "kifik?" when speaking to a woman) means how are you? The answer is usually "mnih, merci!" which mixes Arabic and French. "Yalla" means let's go, "shway shway" means slowly, and "tfaddal" is an invitation: come in, sit down, help yourself. If someone says "ahla w sahla," they are welcoming you. And when you finish a meal, say "sahtein" (to your health); it is the polite thing to do.
+The Sea Castle of Sidon was built by Crusaders in 1228, on a small island linked to the shore by a narrow stone bridge about 80 metres long. Over the centuries it was damaged, rebuilt and damaged again. Its walls still show that history: old Roman columns were reused as building blocks, laid sideways to strengthen the stones. From the top of the tower, you can see the fishing boats in the harbour, the old souks of Sidon and, on clear days, the mountains rising behind the city.
+The Citadel of Raymond de Saint-Gilles stands on a hill above the old city of Tripoli. Work on it began around 1103, during the Crusades, and later rulers rebuilt and enlarged it many times. Below its walls lies one of the largest old souks in the region: a maze of covered lanes where you can find soap makers, tailors, goldsmiths and sweet shops. Don't leave without trying halawet el jibn, a soft roll made with cheese dough, cream and syrup. Many say Tripoli makes the best in the country.
+A good Lebanese coffee takes about 5 minutes. Pour 1 small cup of cold water per person into a long-handled pot called a rakweh. Add 1 heaped teaspoon of finely ground coffee per cup, plus a pinch of cardamom, and sugar if you like. Stir, then heat it slowly. As it starts to rise, lift the pot off the heat, let the foam settle, and repeat 2 or 3 times. Pour it into small cups without stirring, so the grounds stay at the bottom. Serve it with a glass of water.
+The Qadisha Valley, also called the Holy Valley, cuts deep into the mountains of northern Lebanon. For more than 1,000 years, monks and hermits lived in caves and small monasteries built into its cliffs; some, like the Monastery of Qannoubine, are still standing. In 1998, the valley and the nearby Cedars of God were added to the UNESCO World Heritage list. Hikers who walk its paths today pass waterfalls, orchards and chapels, and they often say the silence is the most memorable part.
+Practising typing is a lot like learning to cook your grandmother's recipes. The first time, you measure everything carefully and check each step twice; mistakes happen, and that's fine. After 10 or 20 tries, your hands start to remember the rhythm. By the 100th time, you hardly think about it at all: the words, like the ingredients, simply fall into place. So keep going, one passage at a time. Whether you are climbing from 0 to 2,000 metres or from 20 to 80 words per minute, every step counts.
