@@ -22,7 +22,9 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - name: Check JavaScript syntax
-        run: node --check cedar_keys/static/app.js
+        run: |
+          node --check cedar_keys/static/app.js
+          node --check cedar_keys/static/browser-backend.js
 
   test:
     name: Python ${{ matrix.python }} on ${{ matrix.os }}

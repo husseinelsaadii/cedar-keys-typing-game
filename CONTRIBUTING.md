@@ -49,6 +49,8 @@ Guidelines:
 - **No inline scripts or styles** in `index.html`. The page's security policy blocks them. Put code in `app.js` and styles in `style.css`.
 - **Never insert user or passage text as HTML.** Use `textContent`.
 - **Add a test** for any change to scoring, levels, storage or the API.
+- **Keep both versions in step.** `cedar_keys/static/browser-backend.js` answers the same requests as `server.py` for the online version. If you change an API response or a scoring rule, change both. Levels, ranks and limits are exported from `game.py` automatically, so those only need changing in Python.
+- **Try the online version** with `python -m cedar_keys.build_static site` and `python -m http.server --directory site 8080`.
 
 ## Pull requests
 

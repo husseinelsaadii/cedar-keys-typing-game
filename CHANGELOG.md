@@ -3,6 +3,18 @@
 All notable changes to Cedar Keys are listed here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-22
+
+### Added
+
+- **Play online** at https://husseinelsaadii.github.io/cedar-keys-typing-game/. The game now also runs entirely in the browser through GitHub Pages, with scores saved in the browser.
+- `python -m cedar_keys.build_static` builds that static version from the same passages and game rules.
+- A GitHub Actions workflow deploys the online version on every push to `main`.
+
+### Changed
+
+- The game page loads its files with relative paths, so it works from any folder or sub-path.
+
 ## [1.0.0] - 2026-12-22
 
 The first public release. This is a full rewrite of the original COMP305 course project.
@@ -18,7 +30,7 @@ The first public release. This is a full rewrite of the original COMP305 course 
 - Light and dark themes, a phone-friendly layout and accessibility support.
 - The `cedar-keys` command, with `--host`, `--port`, `--data-dir`, `--passages`, `--no-browser` and `--verbose` options.
 - A JSON API (`/api/levels`, `/api/passage`, `/api/results`, `/api/scores`, `/healthz`).
-- Dockerfile, a GitHub Actions test matrix and 44 automated tests.
+- Dockerfile, a GitHub Actions test matrix and automated tests.
 
 ### Changed
 

@@ -6,10 +6,10 @@
   <meta name="description" content="Cedar Keys: a Lebanese-themed typing speed game. Climb from Beirut to the Cedars, one word at a time.">
   <meta name="color-scheme" content="light dark">
   <title>Cedar Keys</title>
-  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/static/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/static/fonts/reem-kufi-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="static/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="static/fonts/reem-kufi-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="static/style.css">
 </head>
 <body>
   <div class="flag-band" aria-hidden="true"></div>
@@ -136,7 +136,7 @@
       </table>
     </div>
     <div class="history-foot">
-      <span class="history-where">Saved only on this computer.</span>
+      <span class="history-where" id="history-where">Saved only on this computer.</span>
       <button type="button" class="danger" id="history-clear">Clear history</button>
     </div>
   </dialog>
@@ -145,6 +145,6 @@
     <span>Cedar Keys, made with love in Lebanon.</span>
   </footer>
 
-  <script src="/static/app.js"></script>
+  <script src="static/app.js"></script>
 </body>
 </html>

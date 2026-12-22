@@ -110,6 +110,9 @@
   }
 
   async function api(path, options) {
+    // The GitHub Pages build has no Python server: browser-backend.js answers
+    // the same requests inside the browser instead.
+    if (window.CedarKeysBackend) return window.CedarKeysBackend.request(path, options);
     const response = await fetch(path, options);
     let data = {};
     try {
@@ -608,6 +611,9 @@
     if (state.phase === "racing") els.input.focus({ preventScroll: true });
   });
 
+  if (window.CedarKeysBackend) {
+    document.getElementById("history-where").textContent = window.CedarKeysBackend.storageNote;
+  }
   renderLevels();
   loadLevels();
   newRace();

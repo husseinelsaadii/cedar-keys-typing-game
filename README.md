@@ -8,6 +8,9 @@
 [![Python](https://img.shields.io/badge/python-3.9%2B-1b6a45)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-d52b1e)](LICENSE)
 [![Dependencies](https://img.shields.io/badge/dependencies-none-1b6a45)](pyproject.toml)
+[![Play online](https://img.shields.io/badge/play-online-d52b1e)](https://husseinelsaadii.github.io/cedar-keys-typing-game/)
+
+### [▶ Play it now in your browser](https://husseinelsaadii.github.io/cedar-keys-typing-game/)
 
 <img src="docs/screenshot-race.jpg" alt="Cedar Keys during a race: a mountain road climbs from Beirut to the Cedars as the player types a passage about Gibran Khalil Gibran" width="820">
 
@@ -15,12 +18,13 @@
 
 Cedar Keys is a free, open-source typing test you run on your own computer. It shows a passage about Lebanon (its food, villages, history and sayings), counts you down with *3, 2, 1, Yalla!*, and measures how fast and how accurately you type. As you type, a marker climbs a mountain road from the sea at Beirut up to the cedar forest at 2,000 m.
 
-It needs **only Python**. There are no packages to install, no account to create and no internet connection required. Your scores stay on your computer.
+You can **[play it online](https://husseinelsaadii.github.io/cedar-keys-typing-game/)** with nothing to install, or download it and run it on your computer with Python. Either way there's no account to create, and your scores stay with you.
 
 ## Contents
 
 - [Features](#features)
 - [Quick start](#quick-start)
+- [Online or on your computer?](#online-or-on-your-computer)
 - [How to play](#how-to-play)
 - [Levels](#levels)
 - [Ranks](#ranks)
@@ -47,13 +51,19 @@ It needs **only Python**. There are no packages to install, no account to create
 - **Keyboard first**: <kbd>Esc</kbd> for a new passage, <kbd>Enter</kbd> to race again.
 - **Light and dark themes** that follow your system setting, and a layout that works on phones.
 - **Accessible**: visible keyboard focus, screen-reader labels and announcements, and reduced motion when your system asks for it.
-- **Zero dependencies**: Python's standard library only. Fonts are bundled, so it works fully offline.
+- **Play anywhere**: online through GitHub Pages, or on your own computer with Python's standard library only. Fonts are bundled, so the download works fully offline.
 
 ## Quick start
 
+### Play online
+
+Open **https://husseinelsaadii.github.io/cedar-keys-typing-game/** and start typing. Nothing to install.
+
+### Play on your computer
+
 You need **Python 3.9 or newer**. Check with `python3 --version`. Windows users can type `python` instead of `python3`.
 
-### Option 1: download and play (no install)
+#### Option 1: download and play (no install)
 
 ```bash
 git clone https://github.com/husseinelsaadii/cedar-keys-typing-game.git
@@ -63,7 +73,7 @@ python3 play.py
 
 Or click **Code → Download ZIP** on GitHub, unzip it, open a terminal in the folder and run `python3 play.py`.
 
-### Option 2: install the `cedar-keys` command
+#### Option 2: install the `cedar-keys` command
 
 ```bash
 pip install git+https://github.com/husseinelsaadii/cedar-keys-typing-game.git
@@ -71,6 +81,20 @@ cedar-keys
 ```
 
 Either way, your browser opens at **http://127.0.0.1:8000** and the first countdown begins. If the page does not open by itself, copy that address into your browser. Press <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal to stop the game.
+
+## Online or on your computer?
+
+Both versions are the same game, with the same levels, passages, scoring and ranks. Only where your scores are kept is different.
+
+| | [Online](https://husseinelsaadii.github.io/cedar-keys-typing-game/) | On your computer (`python3 play.py`) |
+| --- | --- | --- |
+| Install | Nothing | Python 3.9+ |
+| Internet | Needed to open the page | Not needed |
+| Scores saved in | This browser only (cleared if you clear your browsing data) | `~/.cedar-keys/scores.csv`, a file you can open in Excel |
+| Scoring done by | Your browser | The Python server, which also rejects impossible times |
+| Custom passages (`--passages`) | No | Yes |
+
+The online version is built automatically from the same code on every push to `main`: `python -m cedar_keys.build_static` exports the passages and game rules to the browser, and a GitHub Actions workflow publishes the result to GitHub Pages.
 
 ## How to play
 
@@ -126,7 +150,7 @@ Your rank depends on your speed in that race.
   Each wrong key you press counts as one mistake, including extra letters typed after an error.
 - **Time** runs from *Yalla!* to the last correct character.
 
-The browser shows live numbers while you type, but the final score always comes from the Python server, which checks that the time and mistake count make sense before saving. Races faster than 300 WPM or shorter than one second are rejected.
+The browser shows live numbers while you type. In the downloaded version, the final score comes from the Python server, which checks that the time and mistake count make sense before saving. The online version applies the same checks in the browser. Races faster than 300 WPM or shorter than one second are rejected.
 
 ## Options
 
@@ -149,10 +173,11 @@ The environment variables `CEDAR_KEYS_HOST`, `CEDAR_KEYS_PORT` and `CEDAR_KEYS_D
 
 ## Your data
 
-- Scores are saved to `~/.cedar-keys/scores.csv`. The terminal prints the exact path when the game starts. It is a plain CSV file you can open in Excel, Numbers or Google Sheets.
+- **Online**, scores are saved in your browser's local storage and never leave your device.
+- **On your computer**, scores are saved to `~/.cedar-keys/scores.csv`. The terminal prints the exact path when the game starts. It is a plain CSV file you can open in Excel, Numbers or Google Sheets.
 - Columns: `date, level, passage_id, wpm, accuracy, mistakes, seconds`.
-- **Clear history** in the History window deletes the file. It asks you to click twice so it can't happen by accident.
-- Nothing is ever sent over the internet. The game makes no outside requests, and the page's security policy blocks them.
+- **Clear history** in the History window deletes them in both versions. It asks you to click twice so it can't happen by accident.
+- Nothing is ever sent anywhere. The game makes no outside requests, and the page's security policy blocks them.
 
 ## Add your own passages
 
@@ -191,7 +216,14 @@ python -m unittest discover -s tests -v   # run the tests
 pip install ruff && ruff check . && ruff format --check .   # lint and format check
 ```
 
-The test suite has 44 tests. They cover the scoring rules, level boundaries, passage quality (20 per level, plain characters, no duplicates), the score file and a real HTTP server. GitHub Actions runs them on Linux, macOS and Windows with Python 3.9 to 3.14 on every push.
+To build and try the online version locally:
+
+```bash
+python -m cedar_keys.build_static site
+python -m http.server --directory site 8080   # then open http://127.0.0.1:8080
+```
+
+The test suite has 48 tests. They cover the scoring rules, level boundaries, passage quality (20 per level, plain characters, no duplicates), the score file, a real HTTP server and the static site build. GitHub Actions runs them on Linux, macOS and Windows with Python 3.9 to 3.14 on every push.
 
 ## Project structure
 
@@ -200,6 +232,7 @@ cedar-keys-typing-game/
 ├── cedar_keys/
 │   ├── __init__.py        version number
 │   ├── __main__.py        allows "python -m cedar_keys"
+│   ├── build_static.py    builds the GitHub Pages version
 │   ├── cli.py             command-line options and startup
 │   ├── game.py            levels, passages, scoring and ranks (pure Python, easy to test)
 │   ├── server.py          small HTTP server and JSON API
@@ -210,6 +243,7 @@ cedar-keys-typing-game/
 │       ├── index.html     the game page
 │       ├── style.css      design: flag colours, cedar green, light and dark themes
 │       ├── app.js         typing logic, live stats, the climb, history
+│       ├── browser-backend.js  the online version's in-browser replacement for the server
 │       ├── favicon.svg
 │       └── fonts/         Reem Kufi and IBM Plex Mono (SIL Open Font License)
 ├── tests/                 unit and end-to-end tests
@@ -217,12 +251,12 @@ cedar-keys-typing-game/
 ├── play.py                run without installing
 ├── pyproject.toml         packaging and tool settings
 ├── Dockerfile
-└── .github/               CI workflow, issue and pull request templates
+└── .github/               test and GitHub Pages workflows, issue and pull request templates
 ```
 
 ## HTTP API
 
-The page talks to the Python server through a small JSON API, which you can also use from scripts.
+The downloaded version's page talks to the Python server through a small JSON API, which you can also use from scripts. The online version answers the same requests inside the browser.
 
 | Method | Path | Description |
 | --- | --- | --- |
@@ -231,7 +265,7 @@ The page talks to the Python server through a small JSON API, which you can also
 | `POST` | `/api/results` | Score and save a race. Body: `{"passage_id": 12, "seconds": 18.4, "mistakes": 2}` |
 | `GET` | `/api/scores?limit=10` | Recent results, newest first, plus summary stats |
 | `DELETE` | `/api/scores` | Clear the history |
-| `GET` | `/healthz` | Health check: `{"status": "ok", "version": "1.0.0"}` |
+| `GET` | `/healthz` | Health check: `{"status": "ok", "version": "1.1.0"}` |
 
 ## Contributing
 
