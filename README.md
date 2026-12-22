@@ -191,7 +191,7 @@ python -m unittest discover -s tests -v   # run the tests
 pip install ruff && ruff check . && ruff format --check .   # lint and format check
 ```
 
-The test suite has 44 tests. They cover the scoring rules, level boundaries, passage quality (20 per level, plain characters, no duplicates), the score file and a real HTTP server. GitHub Actions runs them on Linux, macOS and Windows with Python 3.9 to 3.13 on every push.
+The test suite has 44 tests. They cover the scoring rules, level boundaries, passage quality (20 per level, plain characters, no duplicates), the score file and a real HTTP server. GitHub Actions runs them on Linux, macOS and Windows with Python 3.9 to 3.14 on every push.
 
 ## Project structure
 
