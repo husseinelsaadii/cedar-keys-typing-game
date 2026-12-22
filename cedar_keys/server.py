@@ -5,7 +5,7 @@ Routes
 ``GET  /``                     the game page
 ``GET  /static/<file>``        CSS, JavaScript, fonts and icons
 ``GET  /api/levels``           the difficulty levels and their passage counts
-``GET  /api/passage``          a random passage (``?level=`` and ``?exclude=`` optional)
+``GET  /api/passage``          a random passage (``?level=`` and ``?exclude=3,17,8`` optional)
 ``POST /api/results``          score and save a finished race
 ``GET  /api/scores``           recent results and summary stats (``?limit=`` optional)
 ``DELETE /api/scores``         clear the score history
@@ -24,7 +24,7 @@ from typing import Any, Optional
 from urllib.parse import parse_qs, urlsplit
 
 from cedar_keys import __version__
-from cedar_keys.game import LEVEL_KEYS, LEVELS, Passage, count_by_level, pick_passage, score_race
+from cedar_keys.game import LEVEL_KEYS, LEVELS, Passage, count_by_level, parse_id_list, pick_passage, score_race
 from cedar_keys.storage import ScoreStore
 
 log = logging.getLogger("cedar_keys")
@@ -117,8 +117,8 @@ class GameHandler(BaseHTTPRequestHandler):
         if level is not None and level not in LEVEL_KEYS:
             self._send_error(HTTPStatus.BAD_REQUEST, f"Unknown level. Use one of: {', '.join(LEVEL_KEYS)}")
             return
-        exclude = _int_or_none(_first(query, "exclude"))
-        passage = pick_passage(self.server.passages, level=level, exclude_id=exclude)
+        exclude = parse_id_list(_first(query, "exclude"))
+        passage = pick_passage(self.server.passages, level=level, exclude=exclude)
         self._send_json(passage.to_dict())
 
     def _get_scores(self, query: dict[str, list[str]]) -> None:

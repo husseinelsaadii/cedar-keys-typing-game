@@ -3,6 +3,18 @@
 All notable changes to Cedar Keys are listed here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-22
+
+### Added
+
+- **Shuffled rounds**: each level now plays all 20 of its passages once, in random order, before any repeats. A new round never opens with the passage you just finished.
+- The line under the level buttons shows your place in the round, for example "Passage 4 of 20 in this round".
+- Each level keeps its own round, saved in the browser so it continues after a reload.
+
+### Changed
+
+- `/api/passage` accepts a list of played passages: `?exclude=3,17,8`.
+
 ## [1.1.0] - 2026-12-22
 
 ### Added

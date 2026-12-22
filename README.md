@@ -42,6 +42,7 @@ You can **[play it online](https://husseinelsaadii.github.io/cedar-keys-typing-g
 ## Features
 
 - **100 original passages** about Lebanon, spread evenly over **5 levels**, from one short sentence to long paragraphs with numbers and punctuation.
+- **No repeats until you've seen them all**: each level plays its 20 passages in a shuffled round, and the page shows where you are ("Passage 4 of 20").
 - **Live feedback** on every letter: green when right, red when wrong. You fix each mistake before you can move on, so you build accuracy as well as speed.
 - **The climb**: a progress road from Beirut (sea level) to the Cedars (2,000 m) with a live altitude readout.
 - **Live stats** while you type: words per minute, accuracy and time.
@@ -116,6 +117,8 @@ Opening **History** during a race calls that race off, since it can't be timed f
 
 Every level has 20 passages. A passage's level is set by its length, so the levels never overlap.
 
+**Passages come in shuffled rounds.** Within a level you get all 20 passages in random order, each exactly once, before any of them comes back. Then a new round starts in a fresh order, and never with the passage you just finished. The line under the level buttons shows your place, for example *Passage 4 of 20 in this round*. Each level keeps its own round, and the game remembers it after you close the page.
+
 | Level | Length | What to expect | Example |
 | --- | --- | --- | --- |
 | **Beginner** | 1 to 12 words | One short, simple sentence | *Beirut is a busy city by the sea.* |
@@ -124,7 +127,7 @@ Every level has 20 passages. A passage's level is set by its length, so the leve
 | **Hard** | 46 to 75 words | A full paragraph | Olive harvest season, a Lebanese wedding, the drive up to the Cedars |
 | **Expert** | 76+ words | Long paragraphs with numbers, quotes and punctuation | A tabbouleh recipe with exact amounts, the history of Baalbek, a phrasebook |
 
-The game remembers the level you last played.
+The game also remembers the level you last played.
 
 ## Ranks
 
@@ -223,7 +226,7 @@ python -m cedar_keys.build_static site
 python -m http.server --directory site 8080   # then open http://127.0.0.1:8080
 ```
 
-The test suite has 48 tests. They cover the scoring rules, level boundaries, passage quality (20 per level, plain characters, no duplicates), the score file, a real HTTP server and the static site build. GitHub Actions runs them on Linux, macOS and Windows with Python 3.9 to 3.14 on every push.
+The test suite has 52 tests. They cover the scoring rules, level boundaries, shuffled rounds, passage quality (20 per level, plain characters, no duplicates), the score file, a real HTTP server and the static site build. GitHub Actions runs them on Linux, macOS and Windows with Python 3.9 to 3.14 on every push.
 
 ## Project structure
 
@@ -261,11 +264,11 @@ The downloaded version's page talks to the Python server through a small JSON AP
 | Method | Path | Description |
 | --- | --- | --- |
 | `GET` | `/api/levels` | The 5 levels with their word ranges and passage counts |
-| `GET` | `/api/passage?level=easy&exclude=12` | A random passage. Both parameters are optional. |
+| `GET` | `/api/passage?level=easy&exclude=3,17,8` | A random passage of that level, skipping the ids in `exclude` (the ones already played this round). Both parameters are optional. |
 | `POST` | `/api/results` | Score and save a race. Body: `{"passage_id": 12, "seconds": 18.4, "mistakes": 2}` |
 | `GET` | `/api/scores?limit=10` | Recent results, newest first, plus summary stats |
 | `DELETE` | `/api/scores` | Clear the history |
-| `GET` | `/healthz` | Health check: `{"status": "ok", "version": "1.1.0"}` |
+| `GET` | `/healthz` | Health check: `{"status": "ok", "version": "1.2.0"}` |
 
 ## Contributing
 

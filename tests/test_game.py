@@ -15,6 +15,7 @@ from cedar_keys.game import (
     level_for_word_count,
     load_passages,
     normalize_text,
+    parse_id_list,
     pick_passage,
     rank_for,
     score_race,
@@ -108,6 +109,16 @@ class BundledPassagesTests(unittest.TestCase):
                 self.assertIn(passage.text[-1], ".!?")
 
 
+class ParseIdListTests(unittest.TestCase):
+    def test_parses_and_skips_junk(self):
+        self.assertEqual(parse_id_list("3, 17,x,,8,-1"), [3, 17, 8, -1])
+        self.assertEqual(parse_id_list(None), [])
+        self.assertEqual(parse_id_list(""), [])
+
+    def test_limits_length(self):
+        self.assertEqual(len(parse_id_list(",".join(["1"] * 1000))), 500)
+
+
 class PickPassageTests(unittest.TestCase):
     def setUp(self):
         self.passages = [Passage(0, words(5)), Passage(1, words(6)), Passage(2, words(30))]
@@ -117,13 +128,25 @@ class PickPassageTests(unittest.TestCase):
         for _ in range(50):
             self.assertEqual(pick_passage(self.passages, level="medium", rng=rng).id, 2)
 
-    def test_avoids_repeating_the_last_passage(self):
+    def test_skips_passages_already_played(self):
         rng = random.Random(2)
         for _ in range(50):
-            self.assertEqual(pick_passage(self.passages, level="beginner", exclude_id=0, rng=rng).id, 1)
+            self.assertEqual(pick_passage(self.passages, level="beginner", exclude=[0], rng=rng).id, 1)
 
-    def test_repeats_when_it_is_the_only_choice(self):
-        self.assertEqual(pick_passage(self.passages, level="medium", exclude_id=2).id, 2)
+    def test_uses_the_whole_level_when_everything_was_played(self):
+        self.assertEqual(pick_passage(self.passages, level="medium", exclude=[2]).id, 2)
+        self.assertIn(pick_passage(self.passages, level="beginner", exclude={0, 1}).id, {0, 1})
+
+    def test_a_round_visits_every_passage_once(self):
+        passages = load_passages(BUNDLED_PASSAGES)
+        rng = random.Random(3)
+        for level in LEVEL_KEYS:
+            with self.subTest(level=level):
+                played = []
+                for _ in range(20):
+                    played.append(pick_passage(passages, level=level, exclude=played, rng=rng).id)
+                expected = sorted(p.id for p in passages if p.level == level)
+                self.assertEqual(sorted(played), expected)
 
     def test_falls_back_to_any_passage_when_level_is_empty(self):
         self.assertIn(pick_passage(self.passages, level="expert").id, {0, 1, 2})

@@ -132,8 +132,17 @@
       }
       let pool = data.passages.filter((p) => level === null || p.level === level);
       if (pool.length === 0) pool = data.passages.slice();
-      const exclude = Number.parseInt(query.get("exclude"), 10);
-      if (pool.length > 1 && Number.isInteger(exclude)) pool = pool.filter((p) => p.id !== exclude);
+      // Same rule as pick_passage() in game.py: skip the ids already played this
+      // round, unless that would leave nothing to choose from.
+      const excluded = new Set(
+        (query.get("exclude") || "")
+          .split(",")
+          .slice(0, 500)
+          .map((part) => Number.parseInt(part, 10))
+          .filter(Number.isInteger),
+      );
+      const fresh = pool.filter((p) => !excluded.has(p.id));
+      if (fresh.length > 0) pool = fresh;
       return pool[Math.floor(Math.random() * pool.length)];
     }
 

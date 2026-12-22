@@ -18,6 +18,9 @@
   const PEAK_Y = 20;
   const DEFAULT_LEVEL = "easy";
   const STORAGE_KEY = "cedar-keys:level";
+  // Passages played in the current round, per level. Every passage of a level
+  // comes up once, in random order, before any of them repeats.
+  const ROUNDS_KEY = "cedar-keys:rounds";
   // Filled in from /api/levels; these defaults keep the page usable meanwhile.
   const levels = {
     beginner: { name: "Beginner", word_range: "1 to 12 words", summary: "One short, simple sentence", passages: 0 },
@@ -71,6 +74,7 @@
 
   const state = {
     level: readSavedLevel(),
+    rounds: readRounds(), // { level: [passage ids played this round] }
     phase: "idle", // idle | loading | countdown | racing | paused | finished
     passage: null,
     words: [],
@@ -103,6 +107,53 @@
     } catch (_) {
       /* Storage can be blocked; the level simply is not remembered. */
     }
+  }
+
+  function readRounds() {
+    try {
+      const saved = JSON.parse(window.localStorage.getItem(ROUNDS_KEY) || "{}");
+      const rounds = {};
+      for (const key of Object.keys(levels)) {
+        const ids = saved && Array.isArray(saved[key]) ? saved[key].filter(Number.isInteger) : [];
+        rounds[key] = Array.from(new Set(ids));
+      }
+      return rounds;
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function saveRounds() {
+    try {
+      window.localStorage.setItem(ROUNDS_KEY, JSON.stringify(state.rounds));
+    } catch (_) {
+      /* Storage can be blocked; rounds then last until the page is closed. */
+    }
+  }
+
+  function playedThisRound(level) {
+    return state.rounds[level] || [];
+  }
+
+  // The ids to skip when asking for the next passage of a level.
+  function idsToSkip(level) {
+    const played = playedThisRound(level);
+    const total = levels[level].passages;
+    if (total && played.length >= total) {
+      // Round complete: start a new one, but never open it with the passage just played.
+      state.rounds[level] = [];
+      saveRounds();
+      return played.slice(-1);
+    }
+    return played;
+  }
+
+  function recordInRound(passage) {
+    let played = playedThisRound(passage.level);
+    // If the passage was already played, every passage has been used: start a new round.
+    if (played.includes(passage.id)) played = [];
+    state.rounds[passage.level] = played.concat(passage.id);
+    saveRounds();
   }
 
   function levelName(key) {
@@ -180,7 +231,11 @@
     els.levelInfo.replaceChildren();
     const name = document.createElement("strong");
     name.textContent = info.name + ":";
-    const count = info.passages ? " " + info.passages + " passages to practise." : "";
+    let count = info.passages ? " " + info.passages + " passages." : "";
+    const played = playedThisRound(state.level);
+    if (info.passages && state.passage && state.passage.level === state.level && played.includes(state.passage.id)) {
+      count = " Passage " + (played.indexOf(state.passage.id) + 1) + " of " + info.passages + " in this round.";
+    }
     els.levelInfo.append(name, " " + info.summary + ", " + info.word_range + "." + count);
   }
 
@@ -219,12 +274,15 @@
     setStatus("Loading a passage...");
 
     const params = new URLSearchParams({ level: state.level });
-    if (state.passage) params.set("exclude", String(state.passage.id));
+    const skip = idsToSkip(state.level);
+    if (skip.length) params.set("exclude", skip.join(","));
 
     try {
       const passage = await api("/api/passage?" + params.toString());
       if (token !== state.raceToken) return; // a newer race was started meanwhile
+      recordInRound(passage);
       setupRace(passage);
+      renderLevels();
       runCountdown(token);
     } catch (error) {
       if (token !== state.raceToken) return;

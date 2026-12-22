@@ -104,11 +104,23 @@ class ServerTests(unittest.TestCase):
                 self.assertEqual(data["level"], level)
                 self.assertEqual(data["words"], len(data["text"].split(" ")))
 
-    def test_passage_excludes_previous(self):
-        _, first = self.json("GET", "/api/passage?level=easy")
+    def test_passage_skips_the_ones_already_played(self):
+        played = []
         for _ in range(20):
-            _, data = self.json("GET", f"/api/passage?level=easy&exclude={first['id']}")
-            self.assertNotEqual(data["id"], first["id"])
+            exclude = ",".join(map(str, played))
+            _, data = self.json("GET", f"/api/passage?level=easy&exclude={exclude}")
+            self.assertNotIn(data["id"], played)
+            played.append(data["id"])
+        self.assertEqual(len(set(played)), 20)
+        # Once all 20 are played, the server still returns a passage.
+        status, data = self.json("GET", "/api/passage?level=easy&exclude=" + ",".join(map(str, played)))
+        self.assertEqual(status, 200)
+        self.assertIn(data["id"], played)
+
+    def test_passage_ignores_a_malformed_exclude_list(self):
+        status, data = self.json("GET", "/api/passage?level=hard&exclude=abc,,%20")
+        self.assertEqual(status, 200)
+        self.assertEqual(data["level"], "hard")
 
     def test_unknown_level(self):
         status, data = self.json("GET", "/api/passage?level=impossible")

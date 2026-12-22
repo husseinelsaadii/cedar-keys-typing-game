@@ -10,7 +10,7 @@ import random
 import re
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional, Sequence
+from typing import Iterable, Optional, Sequence
 
 #: Standard typing convention: one "word" is five characters, spaces included.
 CHARS_PER_WORD = 5
@@ -188,22 +188,35 @@ def load_passages(path: Path | str) -> list[Passage]:
 def pick_passage(
     passages: Sequence[Passage],
     level: Optional[str] = None,
-    exclude_id: Optional[int] = None,
+    exclude: Iterable[int] = (),
     rng: Optional[random.Random] = None,
 ) -> Passage:
     """Choose a random passage, optionally limited to one level.
 
-    ``exclude_id`` avoids serving the same passage twice in a row when there
-    is any alternative. If a level has no passages, any passage is used.
+    ``exclude`` holds the ids already played in the current round. The browser
+    sends them so that every passage in a level comes up once, in random
+    order, before any repeats. If every passage is excluded, any passage of
+    the level may be chosen. If a level has no passages, any passage is used.
     """
     if not passages:
         raise PassageError("No passages available")
     rng = rng or random
 
     pool = [p for p in passages if level is None or p.level == level] or list(passages)
-    if exclude_id is not None and len(pool) > 1:
-        pool = [p for p in pool if p.id != exclude_id] or pool
-    return rng.choice(pool)
+    excluded = set(exclude)
+    return rng.choice([p for p in pool if p.id not in excluded] or pool)
+
+
+def parse_id_list(value: Optional[str], limit: int = 500) -> list[int]:
+    """Parse ``"3,17,8"`` into ``[3, 17, 8]``, skipping anything that is not a number."""
+    if not value:
+        return []
+    ids = []
+    for part in value.split(",")[:limit]:
+        part = part.strip()
+        if part.lstrip("-").isdigit():
+            ids.append(int(part))
+    return ids
 
 
 def calculate_wpm(characters: int, seconds: float) -> int:
