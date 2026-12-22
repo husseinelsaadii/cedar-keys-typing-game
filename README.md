@@ -240,7 +240,7 @@ Contributions are welcome, especially **new passages about Lebanon** and transla
 ## License and credits
 
 - Code: [MIT License](LICENSE). You may use, copy, change and share it, including commercially, as long as you keep the copyright notice.
-- Fonts: [Reem Kufi](https://github.com/aliftype/reem-kufi) and [IBM Plex Mono](https://github.com/IBM/plex), both under the SIL Open Font License 1.1. Their license files are bundled in `cedar_keys/static/fonts/`.
+- Fonts: [Reem Kufi](https://github.com/aliftype/reem-kufi) and [IBM Plex Mono](https://github.com/IBM/plex), both under the SIL Open Font License 1.1. Their license files are bundled in `cedar_keys/static/fonts/` and listed in [NOTICE](NOTICE).
 - All passages were written for this project.
 
 <p align="center">Made with ❤️ in Lebanon 🇱🇧</p>

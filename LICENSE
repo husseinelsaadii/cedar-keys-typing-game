@@ -19,14 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----------------------------------------------------------------------------
-Bundled fonts
-
-The fonts in cedar_keys/static/fonts/ are NOT covered by the MIT license
-above. They are distributed under the SIL Open Font License 1.1:
-
-  Reem Kufi       Copyright 2015-2022 The Reem Kufi Project Authors
-                  See cedar_keys/static/fonts/OFL-ReemKufi.txt
-  IBM Plex Mono   Copyright 2017 IBM Corp.
-                  See cedar_keys/static/fonts/OFL-IBMPlexMono.txt
